@@ -4,7 +4,7 @@ import { createFlashClassifier, type FlashOptions } from "./flash.ts";
 import { createInklingClassifier } from "./inkling.ts";
 import type { Classifier } from "./types.ts";
 
-export const isInklingModel = (model: string | undefined) => /^(?:spark\/)?inkling\b/.test(model ?? "");
+export const isInklingModel = (model: string | undefined) => /^(?:spark\/)?(?:inkling|caveling)\b/.test(model ?? "");
 
 export function createReadoutClassifier(opts: FlashOptions = {}): Classifier {
 	return isInklingModel(opts.model) ? createInklingClassifier(opts) : createFlashClassifier(opts);
